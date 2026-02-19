@@ -1,0 +1,14 @@
+const mongoose = require("mongoose");
+
+const noteSchema = new mongoose.Schema({
+  user: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "User"
+  },
+  title: String,
+  content: String,
+  color: { type: String, default: "bg-white" },
+  pinned: { type: Boolean, default: false }
+}, { timestamps: true });
+
+module.exports = mongoose.model("Note", noteSchema);
